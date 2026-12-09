@@ -222,7 +222,7 @@ void DesktopController::nextProvider() {
 
 void DesktopController::refreshCosts() {
     if (costBusy() || !m_settings.value("showCosts").toBool()) return;
-    probe(m_cost, {m_settings.value("executable").toString(), "cost", "--provider", "both", "--format", "json", "--days", "30"}, true);
+    probe(m_cost, {m_settings.value("executable").toString(), "cost", "--provider", "all", "--format", "json", "--days", "30"}, true);
 }
 
 void DesktopController::probe(QProcess &process, const QStringList &command, bool cost) {

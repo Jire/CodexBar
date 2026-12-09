@@ -216,7 +216,7 @@ else:
 
     def test_spending_snapshot_recovers_after_failed_scan(self):
         state = self.root / 'state.json'
-        state.write_text('{"failProvider":"both"}')
+        state.write_text('{"failProvider":"all"}')
         self.client('--snapshot', '--with-spending')
         self.wait_for(lambda value: bool(value.get('costError')) and not value['costBusy'])
         state.unlink()

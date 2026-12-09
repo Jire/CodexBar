@@ -204,6 +204,8 @@ function costs(text, today) {
             error: row.error ? "Local cost history unavailable" : "",
             chart: chart({title: "Recorded daily cost · USD", unit: "USD", kind: "bars",
                 points: daily.map(function(day) { return {label: day.date, value: day.totalCost}; })})};
+    }).filter(function(item) {
+        return item.error !== "" || item.month > 0 || item.tokens > 0 || item.chart.points.length > 0;
     });
 }
 

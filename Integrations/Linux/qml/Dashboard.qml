@@ -67,7 +67,7 @@ ApplicationWindow {
                 Label {
                     visible: window.selectedTab === 1
                     Layout.fillWidth: true; wrapMode: Text.Wrap
-                    text: "Estimated cost of local Codex and Claude sessions, across accounts."
+                    text: "Estimated cost of local provider sessions, across accounts."
                     opacity: 0.7
                 }
                 Label {
