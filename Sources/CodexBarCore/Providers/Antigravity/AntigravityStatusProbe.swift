@@ -1175,7 +1175,14 @@ public struct AntigravityStatusProbe: Sendable {
             timeout: timeout,
             label: "antigravity-ps")
 
+        #if os(Linux)
+        return try Self.processInfos(
+            fromProcessListOutput: result.stdout,
+            scope: scope,
+            desktopCSRFToken: { Self.desktopCSRFToken(for: $0) })
+        #else
         return try Self.processInfos(fromProcessListOutput: result.stdout, scope: scope)
+        #endif
         #endif
     }
 
@@ -1192,13 +1199,17 @@ public struct AntigravityStatusProbe: Sendable {
 
     static func processInfos(
         fromProcessListOutput output: String,
-        scope: ProcessScope = .ideAndCLI) throws -> [ProcessInfoResult]
+        scope: ProcessScope = .ideAndCLI,
+        desktopCSRFToken: (ProcessEntry) -> String? = { _ in nil }) throws -> [ProcessInfoResult]
     {
         let entries = output.split(separator: "\n").compactMap { line -> ProcessEntry? in
             guard let match = Self.matchProcessLine(String(line)) else { return nil }
             return ProcessEntry(pid: match.pid, command: match.command)
         }
-        return try self.processInfos(fromEntries: entries, scope: scope)
+        return try self.processInfos(
+            fromEntries: entries,
+            scope: scope,
+            desktopCSRFToken: desktopCSRFToken)
     }
 
     static func processInfos(
